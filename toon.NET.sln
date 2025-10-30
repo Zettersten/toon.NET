@@ -8,7 +8,11 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "test", "test", "{02EA681E-C
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{49F96049-C0E7-47B0-8737-0FE8FC7483E3}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "benchmarks", "benchmarks", "{8B3C4D2E-F9A1-4E5B-9C7D-1F2E3A4B5C6D}"
+EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Toon.Test", "test\Toon.Test\Toon.Test.csproj", "{4A731171-D811-4104-959B-025EBB3B4173}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Toon.Benchmarks", "benchmarks\Toon.Benchmarks\Toon.Benchmarks.csproj", "{7C8D9E0F-1A2B-3C4D-5E6F-7A8B9C0D1E2F}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -24,6 +28,10 @@ Global
 		{4A731171-D811-4104-959B-025EBB3B4173}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{4A731171-D811-4104-959B-025EBB3B4173}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{4A731171-D811-4104-959B-025EBB3B4173}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7C8D9E0F-1A2B-3C4D-5E6F-7A8B9C0D1E2F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7C8D9E0F-1A2B-3C4D-5E6F-7A8B9C0D1E2F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7C8D9E0F-1A2B-3C4D-5E6F-7A8B9C0D1E2F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7C8D9E0F-1A2B-3C4D-5E6F-7A8B9C0D1E2F}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -31,6 +39,7 @@ Global
 	GlobalSection(NestedProjects) = preSolution
 		{E5547EA3-99C8-5B5B-899E-4DA557F1F6EE} = {49F96049-C0E7-47B0-8737-0FE8FC7483E3}
 		{4A731171-D811-4104-959B-025EBB3B4173} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{7C8D9E0F-1A2B-3C4D-5E6F-7A8B9C0D1E2F} = {8B3C4D2E-F9A1-4E5B-9C7D-1F2E3A4B5C6D}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {E0CB717C-5577-41E1-BECD-5617F78B6CC3}

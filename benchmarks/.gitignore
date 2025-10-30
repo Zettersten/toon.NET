@@ -1,0 +1,12 @@
+# BenchmarkDotNet artifacts
+BenchmarkDotNet.Artifacts/
+**/BenchmarkDotNet.Artifacts/
+
+# Results and reports
+results/
+reports/
+logs/
+
+# Build outputs
+bin/
+obj/

@@ -1,0 +1,167 @@
+# Example GitHub Actions workflow for running Toon.NET benchmarks
+# Copy this to .github/workflows/benchmarks.yml to enable
+
+name: Benchmarks
+
+on:
+  workflow_dispatch: # Manual trigger
+  push:
+    branches: [ main, develop ]
+    paths:
+      - 'src/**'
+      - 'benchmarks/**'
+  pull_request:
+    branches: [ main ]
+    paths:
+      - 'src/**'
+      - 'benchmarks/**'
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        dotnet: ['8.0', '9.0']
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    
+    - name: Setup .NET ${{ matrix.dotnet }}
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: ${{ matrix.dotnet }}
+    
+    - name: Restore dependencies
+      run: dotnet restore benchmarks/Toon.Benchmarks/Toon.Benchmarks.csproj
+    
+    - name: Build benchmarks
+      run: dotnet build benchmarks/Toon.Benchmarks/Toon.Benchmarks.csproj -c Release --no-restore
+    
+    - name: Run benchmarks (Quick)
+      run: |
+        cd benchmarks/Toon.Benchmarks
+        dotnet run -c Release --no-build -- --filter "*ComparisonBenchmark*" --job short
+    
+    - name: Upload results
+      uses: actions/upload-artifact@v4
+      if: always()
+      with:
+        name: benchmark-results-dotnet-${{ matrix.dotnet }}
+        path: benchmarks/Toon.Benchmarks/BenchmarkDotNet.Artifacts/
+        retention-days: 30
+    
+    - name: Comment PR with results
+      if: github.event_name == 'pull_request'
+      uses: actions/github-script@v7
+      with:
+        script: |
+          const fs = require('fs');
+          const path = 'benchmarks/Toon.Benchmarks/BenchmarkDotNet.Artifacts/results';
+          // Read markdown results and post as comment
+          // (Implementation depends on your specific needs)
+
+  # Full benchmark suite (runs on schedule)
+  full-benchmark:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule'
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: '9.0'
+    
+    - name: Restore dependencies
+      run: dotnet restore
+    
+    - name: Build
+      run: dotnet build -c Release --no-restore
+    
+    - name: Run full benchmark suite
+      run: |
+        cd benchmarks/Toon.Benchmarks
+        dotnet run -c Release --no-build
+    
+    - name: Upload full results
+      uses: actions/upload-artifact@v4
+      with:
+        name: full-benchmark-results
+        path: benchmarks/Toon.Benchmarks/BenchmarkDotNet.Artifacts/
+        retention-days: 90
+    
+    - name: Archive results
+      run: |
+        mkdir -p benchmark-history
+        cp -r benchmarks/Toon.Benchmarks/BenchmarkDotNet.Artifacts/results/* benchmark-history/
+        # Could commit these to a separate branch for history tracking
+
+  # Token efficiency analysis
+  token-analysis:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: '9.0'
+    
+    - name: Run token efficiency benchmark
+      run: |
+        cd benchmarks/Toon.Benchmarks
+        dotnet run -c Release -- --filter "*TokenEfficiency*"
+    
+    - name: Calculate savings
+      run: |
+        # Parse results and calculate token savings percentage
+        # Could generate a report or update README badges
+        echo "Token savings analysis complete"
+    
+    - name: Upload token analysis
+      uses: actions/upload-artifact@v4
+      with:
+        name: token-efficiency-analysis
+        path: benchmarks/Toon.Benchmarks/BenchmarkDotNet.Artifacts/results/*TokenEfficiency*
+        retention-days: 30
+
+# Optional: Performance regression detection
+  regression-check:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request'
+    
+    steps:
+    - name: Checkout PR code
+      uses: actions/checkout@v4
+    
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: '9.0'
+    
+    - name: Run baseline benchmarks
+      run: |
+        cd benchmarks/Toon.Benchmarks
+        dotnet run -c Release -- --filter "*ObjectSerializationBenchmark*" --job short
+    
+    - name: Download baseline results
+      # Compare with previous baseline from main branch
+      # Flag significant performance regressions
+      run: echo "Compare with baseline"
+    
+    - name: Comment if regression detected
+      if: failure()
+      uses: actions/github-script@v7
+      with:
+        script: |
+          github.rest.issues.createComment({
+            issue_number: context.issue.number,
+            owner: context.repo.owner,
+            repo: context.repo.repo,
+            body: '⚠️ Performance regression detected. Please review benchmark results.'
+          })
