@@ -1,11 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text.Json;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Order;
-using Newtonsoft.Json;
 using Toon.Benchmarks.Models;
+using STJ = System.Text.Json;
+using NJ = Newtonsoft.Json;
 
 namespace Toon.Benchmarks
 {
@@ -18,10 +18,10 @@ namespace Toon.Benchmarks
     public class TokenEfficiencyBenchmark
     {
         private ToonSerializer toonSerializer = null!;
-        private JsonSerializerOptions systemJsonIndented = null!;
-        private JsonSerializerOptions systemJsonCompact = null!;
-        private JsonSerializerSettings newtonsoftIndented = null!;
-        private JsonSerializerSettings newtonsoftCompact = null!;
+        private STJ.JsonSerializerOptions systemJsonIndented = null!;
+        private STJ.JsonSerializerOptions systemJsonCompact = null!;
+        private NJ.JsonSerializerSettings newtonsoftIndented = null!;
+        private NJ.JsonSerializerSettings newtonsoftCompact = null!;
         
         private List<User> users = null!;
         private List<Product> products = null!;
@@ -32,10 +32,10 @@ namespace Toon.Benchmarks
         public void Setup()
         {
             toonSerializer = new ToonSerializer();
-            systemJsonIndented = new JsonSerializerOptions { WriteIndented = true };
-            systemJsonCompact = new JsonSerializerOptions { WriteIndented = false };
-            newtonsoftIndented = new JsonSerializerSettings { Formatting = Formatting.Indented };
-            newtonsoftCompact = new JsonSerializerSettings { Formatting = Formatting.None };
+            systemJsonIndented = new STJ.JsonSerializerOptions { WriteIndented = true };
+            systemJsonCompact = new STJ.JsonSerializerOptions { WriteIndented = false };
+            newtonsoftIndented = new NJ.JsonSerializerSettings { Formatting = NJ.Formatting.Indented };
+            newtonsoftCompact = new NJ.JsonSerializerSettings { Formatting = NJ.Formatting.None };
 
             users = DataGenerator.GenerateUsers(100);
             products = DataGenerator.GenerateProducts(100);
@@ -54,14 +54,14 @@ namespace Toon.Benchmarks
         [Benchmark]
         public int OutputSize_JsonIndented_Users()
         {
-            var output = JsonSerializer.Serialize(users, systemJsonIndented);
+            var output = STJ.JsonSerializer.Serialize(users, systemJsonIndented);
             return output.Length;
         }
 
         [Benchmark]
         public int OutputSize_JsonCompact_Users()
         {
-            var output = JsonSerializer.Serialize(users, systemJsonCompact);
+            var output = STJ.JsonSerializer.Serialize(users, systemJsonCompact);
             return output.Length;
         }
 
@@ -76,14 +76,14 @@ namespace Toon.Benchmarks
         [Benchmark]
         public int OutputSize_JsonIndented_Products()
         {
-            var output = JsonSerializer.Serialize(products, systemJsonIndented);
+            var output = STJ.JsonSerializer.Serialize(products, systemJsonIndented);
             return output.Length;
         }
 
         [Benchmark]
         public int OutputSize_JsonCompact_Products()
         {
-            var output = JsonSerializer.Serialize(products, systemJsonCompact);
+            var output = STJ.JsonSerializer.Serialize(products, systemJsonCompact);
             return output.Length;
         }
 
@@ -98,14 +98,14 @@ namespace Toon.Benchmarks
         [Benchmark]
         public int OutputSize_JsonIndented_Orders()
         {
-            var output = JsonSerializer.Serialize(orders, systemJsonIndented);
+            var output = STJ.JsonSerializer.Serialize(orders, systemJsonIndented);
             return output.Length;
         }
 
         [Benchmark]
         public int OutputSize_JsonCompact_Orders()
         {
-            var output = JsonSerializer.Serialize(orders, systemJsonCompact);
+            var output = STJ.JsonSerializer.Serialize(orders, systemJsonCompact);
             return output.Length;
         }
 
@@ -120,14 +120,14 @@ namespace Toon.Benchmarks
         [Benchmark]
         public int OutputSize_JsonIndented_Repositories()
         {
-            var output = JsonSerializer.Serialize(repositories, systemJsonIndented);
+            var output = STJ.JsonSerializer.Serialize(repositories, systemJsonIndented);
             return output.Length;
         }
 
         [Benchmark]
         public int OutputSize_JsonCompact_Repositories()
         {
-            var output = JsonSerializer.Serialize(repositories, systemJsonCompact);
+            var output = STJ.JsonSerializer.Serialize(repositories, systemJsonCompact);
             return output.Length;
         }
     }

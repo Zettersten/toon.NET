@@ -73,6 +73,7 @@
 - **run-benchmarks.ps1** - Windows PowerShell script
 - **.gitignore** - Excludes BenchmarkDotNet artifacts
 - **.github-workflows-example.yml** - CI/CD workflow example
+- **FIXES.md** - Compilation fixes applied
 
 ## 🎯 Quick Access
 

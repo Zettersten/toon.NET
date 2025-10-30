@@ -39,12 +39,14 @@ namespace Toon.Benchmarks
                 stringArray[i] = $"String_{i}_{random.Next(1000)}";
                 doubleArray[i] = random.NextDouble() * 1000;
                 boolArray[i] = i % 2 == 0;
-                mixedArray[i] = i % 4 switch
+                
+                var remainder = i % 4;
+                mixedArray[i] = remainder switch
                 {
-                    0 => random.Next(1000),
-                    1 => $"String_{i}",
-                    2 => random.NextDouble(),
-                    _ => i % 2 == 0
+                    0 => (object)random.Next(1000),
+                    1 => (object)$"String_{i}",
+                    2 => (object)random.NextDouble(),
+                    _ => (object)(i % 2 == 0)
                 };
             }
         }
@@ -77,7 +79,7 @@ namespace Toon.Benchmarks
         public string Serialize_SingleBool() => serializer.Serialize(true);
 
         [Benchmark]
-        public string Serialize_SingleNull() => serializer.Serialize(null);
+        public string Serialize_SingleNull() => serializer.Serialize(null!);
 
         [Benchmark]
         public string Serialize_DateTime() => serializer.Serialize(DateTime.UtcNow);

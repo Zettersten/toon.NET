@@ -20,7 +20,7 @@ namespace Toon.Benchmarks
         private object objectWithSpecialChars = null!;
         private object objectWithUnicode = null!;
         private string[] stringsRequiringQuoting = null!;
-        private object[] arrayWithNulls = null!;
+        private object?[] arrayWithNulls = null!;
         private Dictionary<string, object?> sparseData = null!;
         private object extremelyLongString = null!;
         private object veryDeepNesting = null!;
